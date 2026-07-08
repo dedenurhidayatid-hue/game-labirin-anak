@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Game Labirin Anak</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <main class="game-container">
+        
+        <header class="game-header">
+            <div class="level-badge" id="level-indicator">LEVEL 1</div>
+            <button class="sound-toggle" id="sound-btn" aria-label="Toggle Sound">
+                <span id="sound-icon">🔊</span> 
+            </button>
+        </header>
+
+        <section class="title-section">
+            <h1 id="game-title">Bantu Semangka Menuju Kuda Nil</h1>
+            <p>Tarik garis labirin dengan hati-hati yaa!</p>
+        </section>
+
+        <section class="maze-section">
+            <canvas id="maze-canvas"></canvas>
+        </section>
+
+        <section class="action-section">
+            <button id="next-level-btn" class="hidden">Lanjut Level 2</button>
+        </section>
+
+    </main>
+
+    <div id="popup-overlay" class="overlay hidden">
+        <div class="popup-box glassmorphism">
+            <h2 id="popup-title">Kamu Gagal!</h2>
+            <p id="popup-text">Jangan sampai nabrak garis labirin ya. Ayo coba lagi!</p>
+            <button id="popup-btn">Coba Lagi</button>
+        </div>
+    </div>
+
+    <script src="js/levels.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>

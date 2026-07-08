@@ -1,0 +1,248 @@
+/* ==========================================================================
+   RESET & GLOBAL STYLES
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    /* Mencegah text kebongkar/keblok pas anak-anak asik narik garis */
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+body {
+    font-family: 'Baloo 2', cursive, sans-serif;
+    background-color: #eef2f7; /* Background luar abu-abu adem */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; /* Mencegah scrollbar muncul di HP */
+}
+
+/* ==========================================================================
+   GAME CONTAINER (RESPONSIVE LAYOUT)
+   ========================================================================== */
+.game-container {
+    width: 100%;
+    max-width: 480px; /* Standar aspek rasio HP portrait */
+    height: 100vh;
+    max-height: 850px;
+    background-color: #fafbfc; /* Warna background game */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Ubah dari space-between biar jarak gak jomplang */
+    gap: 24px; /* Jarak antar seksi lebih rapi dan konsisten */
+    padding: 24px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    border-radius: 32px; /* Estetik pas dibuka di laptop/tablet */
+}
+
+/* Responsif Fullscreen untuk HP Layar Kecil */
+@media (max-width: 480px) {
+    .game-container {
+        max-height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 20px 16px;
+    }
+}
+
+/* ==========================================================================
+   HEADER SECTION (LEVEL & SOUND)
+   ========================================================================== */
+.game-header {
+    display: flex;
+    justify-content: center; /* Badge ditengah */
+    align-items: center;
+    width: 100%;
+    position: relative; /* Buat ngunci posisi tombol sound */
+}
+
+.level-badge {
+    background-color: #ff7a00; /* Oranye ceria khas game anak */
+    color: white;
+    font-weight: 800;
+    font-size: 1.1rem;
+    padding: 6px 24px;
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(255, 122, 0, 0.35);
+    letter-spacing: 0.5px;
+    z-index: 2;
+}
+
+.sound-toggle {
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    cursor: pointer;
+    padding: 5px;
+    position: absolute; /* Dibikin absolute biar di pojok kanan trus gak ganggu badge */
+    right: 0;
+    transition: transform 0.2s ease;
+    z-index: 2;
+}
+
+.sound-toggle:active {
+    transform: scale(0.85);
+}
+
+/* ==========================================================================
+   TITLE SECTION
+   ========================================================================== */
+.title-section {
+    text-align: center;
+}
+
+.title-section h1 {
+    font-size: 1.65rem;
+    color: #1a202c;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.title-section p {
+    font-size: 0.95rem;
+    color: #718096;
+    margin-top: 4px;
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   MAZE CANVAS AREA
+   ========================================================================== */
+.maze-section {
+    flex: 1; /* Biar canvas menuhin sisa ruang yang ada */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+#maze-canvas {
+    background-color: #ffffff;
+    border: 4px solid #1a202c; /* Garis pembatas luar box labirin */
+    border-radius: 28px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.03);
+    width: 100%; /* Full width mengikuti container */
+    max-height: 100%;
+    
+    /* Ganti jadi 4/5 biar agak lonjong ke bawah (cocok buat HP) */
+    aspect-ratio: 4 / 5; 
+    
+    /* PENTING BANGET: Matikan bawaan touch browser */
+    touch-action: none; 
+}
+
+/* ==========================================================================
+   ACTION BUTTONS
+   ========================================================================== */
+.action-section {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: auto; /* Mendorong tombol ke paling bawah container */
+}
+
+#next-level-btn {
+    background-color: #ff7a00;
+    color: white;
+    border: none;
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: 1.30rem;
+    padding: 14px 40px;
+    border-radius: 18px;
+    cursor: pointer;
+    width: 100%;
+    box-shadow: 0 6px 0 #cc6200, 0 10px 20px rgba(255, 122, 0, 0.25);
+    transition: all 0.1s ease;
+}
+
+#next-level-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #cc6200, 0 4px 10px rgba(255, 122, 0, 0.25);
+}
+
+/* ==========================================================================
+   POP-UP MODAL (GLASSMORPHISM)
+   ========================================================================== */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.25);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: opacity 0.3s ease;
+}
+
+.popup-box {
+    background: rgba(255, 255, 255, 0.75); 
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    border-radius: 28px;
+    padding: 35px 25px;
+    width: 85%;
+    max-width: 360px;
+    text-align: center;
+    box-shadow: 0 15px 35px 0 rgba(31, 38, 135, 0.18);
+    
+    animation: popupBounce 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popupBounce {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.popup-box h2 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #1a202c;
+    margin-bottom: 8px;
+}
+
+.popup-box p {
+    font-size: 1.05rem;
+    color: #4a5568;
+    margin-bottom: 24px;
+    line-height: 1.45;
+}
+
+#popup-btn {
+    background-color: #2ec4b6;
+    color: white;
+    border: none;
+    font-family: 'Baloo 2', sans-serif;
+    font-weight: 800;
+    font-size: 1.25rem;
+    padding: 12px 30px;
+    border-radius: 16px;
+    cursor: pointer;
+    width: 100%;
+    box-shadow: 0 5px 0 #1fa396, 0 8px 15px rgba(46, 196, 182, 0.25);
+    transition: all 0.1s ease;
+}
+
+#popup-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #1fa396, 0 4px 8px rgba(46, 196, 182, 0.25);
+}
+
+/* ==========================================================================
+   UTILITY CLASSES
+   ========================================================================== */
+.hidden {
+    display: none !important;
+    opacity: 0;
+    pointer-events: none;
+}
